@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tavola — Бронювання столика</title>
+  <link rel="icon" href="{% static 'project/olive.svg' %}">
+  <link rel="stylesheet" href="{% static 'project/style.css' %}">
+  <script src="{% static 'project/app.js' %}" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1c0-7 16-7 16 0v1"/></symbol>
+  <symbol id="food" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3c-3 1-5 6-5 11h5m0-11v18"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20.5 4v5h-5M3.5 20v-5h5M20 8A9 9 0 0 0 4 9m0 7a9 9 0 0 0 16-1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="{% static 'project/olive.svg' %}" alt="">Tavola</a>
+    <nav>
+      <a class="current" href="#visit">Бронювання</a>
+      <button id="openMenu">Меню</button>
+      <button id="openMine">Мої бронювання</button>
+    </nav>
+    <button id="account" class="green"><svg><use href="#user"/></svg><span>Увійти</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>Італійський ресторан</div>
+    <h1>Бронювання столика</h1>
+    <p>Оберіть дату, час і зручний столик для вашого візиту.</p>
+  </section>
+
+  <div class="panels">
+    <form class="panel" id="visit">
+      <div class="heading">
+        <h2><svg><use href="#calendar"/></svg>Ваш візит</h2>
+        <button type="button" class="refresh" id="refreshTables" aria-label="Оновити столики" title="Оновити столики"><svg><use href="#refresh"/></svg></button>
+      </div>
+      <div class="params">
+        <label>Дата
+          <span class="field"><svg><use href="#calendar"/></svg><span id="dateText"></span><svg class="down"><use href="#down"/></svg>
+            <input type="date" id="date" aria-label="Дата" required>
+          </span>
+        </label>
+        <label>Час
+          <span class="field"><svg><use href="#clock"/></svg><span id="timeText"></span><svg class="down"><use href="#down"/></svg>
+            <input type="time" id="time" aria-label="Час" required>
+          </span>
+        </label>
+        <div>Кількість гостей
+          <div class="field stepper">
+            <button type="button" id="minus" aria-label="Зменшити кількість гостей">−</button>
+            <input id="guests" type="number" min="1" value="2" aria-label="Кількість гостей" required>
+            <button type="button" id="plus" aria-label="Збільшити кількість гостей">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-head">
+        <h3>Оберіть столик</h3>
+        <div class="legend"><span>Вільний</span><span>Обраний</span><span>Недоступний</span></div>
+      </div>
+      <div id="tables" role="group" aria-label="Столики"></div>
+      <p id="warning" role="alert"></p>
+      <button type="submit" class="green primary" id="submit" disabled>Забронювати столик <svg><use href="#arrow"/></svg></button>
+    </form>
+    <section class="panel" id="menu">
+      <div class="heading">
+        <h2><svg><use href="#food"/></svg>Меню ресторану</h2>
+        <button class="refresh" id="refreshMenu" aria-label="Оновити меню" title="Оновити меню"><svg><use href="#refresh"/></svg></button>
+      </div>
+      <div id="categories" class="filters"></div>
+      <div id="dishes"></div>
+      <button id="allMenu" class="link">Переглянути все меню <svg><use href="#arrow"/></svg></button>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span>© Tavola</span><a href="/api/docs/">Swagger API ↗</a></footer>
+<dialog id="modal" aria-labelledby="title">
+  <div class="heading"><h2 id="title"></h2><button aria-label="Закрити" id="dismiss"><svg><use href="#close"/></svg></button></div>
+  <div id="content"></div>
+  <p role="alert" id="error"></p>
+</dialog>
+<template id="auth">
+  <form id="credentials">
+    <label>Ім’я користувача<input name="username" autocomplete="username" maxlength="150" required autofocus></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+    <button class="green primary" type="submit">Увійти</button>
+    <button type="button" class="link">Створити акаунт</button>
+  </form>
+</template>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>
